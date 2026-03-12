@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NCG Travel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--sand);
+      color: #0c1b33;
+      font-weight: 300;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 3rem;
+      background: #d6edff;
+      backdrop-filter: blur(10px);
+      border-bottom: #a4bfeb;
+    }
+
+    .nav-logo
+      img {
+        height: 100px;
+        width: auto;
+      }
+
+    .nav-logo span { color: #0c1b33; }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #0c1b33;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover { color: #729b79; }
+
+    /* ── HERO ── */
+    #hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0 3rem;
+      background:
+        linear-gradient(160deg, rgba(245,237,224,0.96) 45%, rgba(201,168,130,0.25) 100%),
+        url('IMG_3886.jpeg') center/cover no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(to bottom, transparent, #d6edff);
+    }
+
+    .hero-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #d6edff;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: #0c1b33;
+      max-width: 700px;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: #729b79;
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #0c1b33;
+      opacity: 0.65;
+      max-width: 380px;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      background: #a4bfeb;
+      color: #0c1b33;
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .btn:hover { background: #d6edff; }
+
+    /* ── SECTIONS SHARED ── */
+    section:not(#hero) {
+      padding: 7rem 3rem;
+    }
+
+    .section-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #729b79;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: #0c1b33;
+      margin-bottom: 1.5rem;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: #fdd692;
+      margin-bottom: 2rem;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--sand);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #0c1b33;
+      opacity: 0.72;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-img {
+      aspect-ratio: 4/5;
+      background: url('IMG_4536.jpeg') center/cover;
+      position: relative;
+    }
+
+    .about-img::before {
+      content: '';
+      position: absolute;
+      inset: -16px -16px 16px 16px;
+      border: 1px solid #729b79;
+      opacity: 0.4;
+      z-index: -1;
+    }
+
+    /* ── DESTINATIONS ── */
+    #destinations {
+      background: var(--ink);
+      color: #0c1b33;
+    }
+
+    #destinations .section-title { color: #0c1b33; }
+    #destinations .section-tag { color: #729b79; }
+
+    .dest-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.dest-card{
+  position: relative;
+  overflow: hidden;
+}
+
+.dest-card img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* overlay text */
+.dest-label{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  color: white;
+
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* show overlay on hover */
+.dest-card:hover .dest-label{
+  opacity: 1;
+}
+
+    /* ── TIPS ── */
+    #tips {
+      background: var(--mist);
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      margin-top: 3rem;
+      background: #d6edff;
+      border: 1px solid #a4bfeb;
+    }
+
+    .tip-item {
+      background: var(--mist);
+      padding: 2.2rem 2rem;
+      transition: background 0.2s;
+    }
+
+    .tip-item:hover { background: var(--sand); }
+
+    .tip-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: #729b79;
+      opacity: 0.4;
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+
+    .tip-item h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #0c1b33;
+      margin-bottom: 0.6rem;
+    }
+
+    .tip-item p {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: #0c1b33;
+      opacity: 0.62;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2.5rem 3rem;
+      border-top: #fdd692;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: #0c1b33;
+      opacity: 0.5;
+    }
+
+    /* ── FADE IN ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      section:not(#hero) { padding: 5rem 1.5rem; }
+      #hero { padding: 0 1.5rem; }
+      #about { grid-template-columns: 1fr; gap: 2.5rem; }
+      .dest-grid { grid-template-columns: 1fr; }
+      .tips-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo"><img src="NCG-removebg-preview.png" alt="NCG Travel logo"></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#tips">Tips & Tricks</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-tag">NCG Travel</p>
+    <h1 class="hero-title">NCG Travel<br><em>Blog</em></h1>
+    <p class="hero-sub">Welcome to my blog and learn about my study abroad travel experiences!</p>
+    <a href="#about" class="btn">Discover More</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-text fade-in">
+      <p class="section-tag">About Me</p>
+      <h2 class="section-title">Why NCG Travel?</h2>
+      <div class="divider"></div>
+      <p>After I studied abroad in London in Spring 2025 for 4 months, I absolutely fell in love with traveling. London was the perfect place to call home for a semester and I cannot wait to return back.<br>I learned so much about British culture, took millions of photos, and had experiences I would've never imagined. I had opportunities to meet so many interesting people that I am still friends with today!</p>
+      <a href="#destinations" class="btn" style="margin-top:1rem;">My Destinations</a>
+    </div>
+    <div class="about-img fade-in"></div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section id="destinations">
+    <p class="section-tag">Where I've Been</p>
+    <h2 class="section-title">My Destinations</h2>
+    <div class="divider" style="background:#fdd692"></div>
+    <div class="dest-grid">
+      <div class="dest-card fade-in">
+        <img src="IMG_4577 2.jpeg" alt="Porto"/>
+        <div class="dest-label">
+          <h3>Portugal</h3>
+          <p>My friend and I landed in Porto, Portugal in a nationwide power outage. We had 15 Euros to our name and 1 bottle of water. It was terrifying. Thankfully, we met a wonderful, older British couple who paid for our lunch. We eventually found our way to the water and sat outside for hours until it got dark. The power came back on around 10 P.M., we called our family back in America, and went to bed and had a lovely rest of our trip.</p>
+        </div>
+      </div>
+      <div class="dest-card fade-in">
+        <img src="IMG_2793.jpeg" alt="Paris"/>
+        <div class="dest-label">
+          <h3>France</h3>
+          <p>One of our first weekend trips away from London, we took the Chunnel to Paris. My friends and I enjoyed seeing the Eiffel Tower, the Arc de Triumph, and ate lots of croissants and bread. It was amazing being able to experience the city of love for a weekend, but I don't think I could do a week.</p>
+        </div>
+      </div>
+      <div class="dest-card fade-in">
+        <img src="IMG_3090 2.jpeg" alt="Siena"/>
+        <div class="dest-label">
+          <h3>Italy</h3>
+          <p>I spent my week of spring break in Florence, Italy to visit my friend who was studying abroad there. I had been to Italy when I was younger with my family, but didn't remember much so it was amazing to go back. My friend and I took a day trip to Siena and Rome (where I got a tattoo after 1 or 2 hugo spritz). I had some dilemmas, but overall, had an amazing week.</p>
+        </div>
+      </div>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card fade-in">
+        <img src="IMG_3591.jpeg" alt="Scotland"/>
+        <div class="dest-label">
+          <h3>Scotland</h3>
+          <p>My study abroad program took us to Edinburgh for an extended weekend trip. It was probably my favorite out of them all. My friends and I climbed Arthur's Seat and it was phenomenal. (Shout out One Day). It was amazing that at one end of the downtown street was the old castle and this giant mountain was at the other.</p>
+        </div>
+      </div>
+      <div class="dest-card fade-in">
+        <img src="IMG_3966.jpeg" alt="Wales"/>
+        <div class="dest-label">
+          <h3>Wales</h3>
+          <p>During a weekend in April, my program took us to Wales. We explored Llandudno, which was a lovely beach town at the very north point of Wales. We had a walking tour around the area and saw their castle. The Welsh language is so interesting to see and hear.</p>
+        </div>
+      </div>
+      <div class="dest-card fade-in">
+        <img src="IMG_2416.jpeg" alt="Cork"/>
+        <div class="dest-label">
+          <h3>Ireland</h3>
+          <p>My friends and I took a nice weekend trip to Cork, Ireland. I had been their previously with my family, but it was great to go back and see things I missed before. We toured the Cork City Gaol (jail), took the train to Cobh, and kissed the Blarney Stone.</p>
+        </div>
+      </div>
+  </section>
+
+  <!-- TIPS & TRICKS -->
+  <section id="tips">
+    <p class="section-tag">Expert Advice</p>
+    <h2 class="section-title">Tips & Tricks</h2>
+    <div class="divider"></div>
+    <div class="tips-grid">
+      <div class="tip-item fade-in">
+        <div class="tip-num">01</div>
+        <h3>Pack Lightly</h3>
+        <p>Don't pack for four months, pack for one week. You won't wear all of your clothes, so pack essentially and leave room for shopping.</p>
+      </div>
+      <div class="tip-item fade-in">
+        <div class="tip-num">02</div>
+        <h3>Beware of Pickpockets</h3>
+        <p>Europe and the UK have a large pickpocket problem. Always have your bag infront of you and don't leave them unattended.</p>
+      </div>
+      <div class="tip-item fade-in">
+        <div class="tip-num">03</div>
+        <h3>Budget Accordingly</h3>
+        <p>Unfortunately, traveling is expensive. Prepare ahead of time and budget your trip.</p>
+      </div>
+      <div class="tip-item fade-in">
+        <div class="tip-num">04</div>
+        <h3>Eat, Eat, Eat</h3>
+        <p>Don't only go to the Instagram popular spots. Ask locals for their favorite places, and try there.</p>
+      </div>
+         <div class="tip-item fade-in">
+        <div class="tip-num">05</div>
+        <h3>Research the culture</h3>
+        <p>Make sure you know the traditions that a particluar location practices. Especially if you want to blend in and not stand out as a stupid american.</p>
+      </div>
+      <div class="tip-item fade-in">
+        <div class="tip-num">06</div>
+        <h3>Keep a journal</h3>
+        <p>It doesn't even have to be an in-depth journal of what you did that day, where you went, who you saw. If you liked a specific place, write it down! What if you want to go back in 5 years?</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 NCG Travel. All rights reserved.</span>
+    <span>"Once a year, go someeplace you've never been before." -Dalai Lama</span>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
